@@ -4,7 +4,7 @@
 
 `baton-discord` is a connector for Discord built using the [Baton SDK](https://github.com/conductorone/baton-sdk). It talks to the Discord REST API (via [disgo](https://github.com/disgoorg/disgo)) to sync which users and roles have access to the servers and channels your Discord bot belongs to, and to provision that access.
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more the project in general.
 
 # Getting Started
 
@@ -19,14 +19,13 @@ baton resources
 ## docker
 
 ```
-docker run --rm -v $(pwd):/out -e BATON_TOKEN=discordAppToken -e ghcr.io/conductorone/baton-discord:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
+docker run --rm -v $(pwd):/out -e BATON_TOKEN=discordAppToken -e public.ecr.aws/conductorone/baton-discord:latest -f "/out/sync.c1z"
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-discord/cmd/baton-discord@main
 
 BATON_TOKEN=discordAppToken
